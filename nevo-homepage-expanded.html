@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nevo — Social Intelligence Platform</title>
+  <meta name="description" content="Nevo understands you, thinks with you, and gets things done across the services and people you rely on." />
+  <style>
+    :root{
+      --green:#059c35;
+      --green2:#26b23f;
+      --green-soft:#eaf7e7;
+      --ink:#0b0d14;
+      --muted:#5d6473;
+      --line:#e9eaed;
+      --shadow:0 18px 50px rgba(0,0,0,.07);
+      --shadow-soft:0 9px 25px rgba(0,0,0,.06);
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color:var(--ink);
+      background:
+        radial-gradient(circle at 88% 62%, rgba(215,241,195,.30), transparent 26%),
+        radial-gradient(circle at 16% 16%, rgba(215,241,195,.12), transparent 22%),
+        #fff;
+    }
+
+    a{text-decoration:none;color:inherit}
+    button{font:inherit}
+    .page{min-height:100vh}
+    .container{width:min(1440px, calc(100% - 64px)); margin:0 auto;}
+
+    /* NAV */
+    nav{
+      height:92px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:28px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      font-size:34px;
+      font-weight:760;
+      letter-spacing:-1.2px;
+    }
+    .logo{
+      width:56px;
+      height:38px;
+      display:block;
+    }
+    .nav-links{
+      display:flex;
+      align-items:center;
+      gap:43px;
+      font-size:15px;
+    }
+    .nav-links a{opacity:.95}
+    .nav-links .drop::after{
+      content:"⌄";
+      margin-left:8px;
+      font-size:14px;
+      position:relative;
+      top:-1px;
+    }
+    .nav-actions{
+      display:flex;
+      align-items:center;
+      gap:30px;
+      font-size:15px;
+      font-weight:600;
+    }
+    .try{
+      background:linear-gradient(180deg,#0aa13c,#008d2e);
+      color:white;
+      padding:14px 26px;
+      border-radius:999px;
+      box-shadow:0 8px 18px rgba(0,145,48,.15);
+    }
+
+    /* HERO */
+    .hero{
+      padding:50px 0 52px;
+      display:grid;
+      grid-template-columns: 1fr 1.04fr;
+      align-items:center;
+      gap:54px;
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      background:var(--green-soft);
+      color:#168a2c;
+      font-weight:700;
+      font-size:16px;
+      padding:8px 16px;
+      border-radius:999px;
+      margin-bottom:25px;
+    }
+    h1{
+      margin:0;
+      max-width:640px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight:500;
+      font-size:clamp(60px, 5.2vw, 83px);
+      line-height:1.04;
+      letter-spacing:-2.8px;
+    }
+    h1 .accent{color:#29a83b}
+    .sub{
+      max-width:610px;
+      margin:38px 0 0;
+      color:#555d70;
+      font-size:20px;
+      line-height:1.75;
+    }
+
+    .hero-cta{
+      display:flex;
+      align-items:center;
+      gap:22px;
+      margin-top:36px;
+    }
+    .btn-primary{
+      border:0;
+      background:linear-gradient(180deg,#0ba93d,#00942f);
+      color:white;
+      padding:17px 28px;
+      border-radius:999px;
+      font-weight:700;
+      font-size:16px;
+      cursor:pointer;
+      box-shadow:0 10px 24px rgba(0,148,48,.18);
+    }
+    .btn-primary span{margin-left:12px;font-size:19px}
+    .btn-secondary{
+      display:inline-flex;
+      gap:12px;
+      align-items:center;
+      border:1px solid #dfe2e6;
+      border-radius:999px;
+      padding:16px 27px;
+      font-weight:700;
+      background:#fff;
+      box-shadow:0 3px 10px rgba(0,0,0,.02);
+    }
+    .play{
+      width:0;height:0;
+      border-top:8px solid transparent;
+      border-bottom:8px solid transparent;
+      border-left:13px solid #10131b;
+      margin-left:3px;
+    }
+
+    .trust{
+      display:flex;
+      flex-wrap:wrap;
+      gap:24px;
+      margin-top:50px;
+      color:#586070;
+      font-size:13px;
+    }
+    .trust-item{
+      display:flex;
+      gap:9px;
+      align-items:center;
+    }
+    .trust-icon{
+      width:20px;height:20px;
+      display:grid;
+      place-items:center;
+      color:#13a333;
+      font-size:19px;
+    }
+
+    /* CHAT CARD */
+    .demo-wrap{position:relative;padding-bottom:72px;}
+    .chat-card{
+      background:rgba(255,255,255,.88);
+      border:1px solid rgba(235,236,238,.95);
+      border-radius:22px;
+      box-shadow:var(--shadow);
+      padding:20px 18px 18px;
+      min-height:575px;
+      backdrop-filter:blur(8px);
+    }
+    .chat-head{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:0 6px 16px;
+    }
+    .chat-head-left{display:flex;align-items:center;gap:13px}
+    .chat-head .mini-logo{width:44px;height:30px}
+    .who{font-size:18px;font-weight:750}
+    .online{font-size:13px;color:#68707c;margin-top:2px}
+    .online::before{
+      content:"";
+      width:7px;height:7px;
+      display:inline-block;
+      border-radius:50%;
+      background:#0ca73b;
+      margin-right:6px;
+    }
+    .chat-tools{font-size:22px;color:#4c5360;letter-spacing:8px}
+
+    .messages{
+      display:flex;
+      flex-direction:column;
+      gap:15px;
+      padding:0 8px;
+    }
+    .bubble{
+      border-radius:15px;
+      padding:14px 17px;
+      font-size:14px;
+      line-height:1.55;
+    }
+    .user-msg{
+      align-self:flex-end;
+      background:linear-gradient(135deg,#edf8e7,#dff1d2);
+      width:min(355px, 78%);
+    }
+    .stamp{
+      text-align:right;
+      margin-top:5px;
+      color:#6d776d;
+      font-size:10px;
+    }
+    .ai-msg{
+      align-self:flex-start;
+      background:#fff;
+      box-shadow:var(--shadow-soft);
+      max-width:330px;
+    }
+    .tasks{
+      align-self:flex-start;
+      background:#fff;
+      box-shadow:var(--shadow-soft);
+      border-radius:15px;
+      width:min(360px, 85%);
+      padding:13px 15px;
+      display:flex;
+      flex-direction:column;
+      gap:13px;
+    }
+    .task{
+      display:grid;
+      grid-template-columns:24px 1fr 20px;
+      align-items:center;
+      gap:8px;
+      font-size:14px;
+    }
+    .task-ico{color:#0aa536;font-size:18px}
+    .check{color:#0aa536;font-weight:900;font-size:18px}
+    .final-msg{
+      display:flex;
+      align-items:flex-start;
+      gap:12px;
+      align-self:flex-start;
+    }
+    .avatar{
+      flex:0 0 38px;
+      width:38px;height:38px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      background:linear-gradient(145deg,#55bb4d,#12a036);
+      box-shadow:0 4px 10px rgba(0,0,0,.08);
+    }
+    .avatar svg{width:25px;height:17px}
+    .final-bubble{
+      background:white;
+      box-shadow:var(--shadow-soft);
+      border-radius:15px;
+      padding:14px 16px 11px;
+      width:min(355px, 83%);
+      font-size:13px;
+      line-height:1.55;
+    }
+    .final-time{text-align:right;color:#707784;font-size:10px;margin-top:4px}
+
+    .composer{
+      margin-top:31px;
+      border:1px solid #eff0f2;
+      background:#fff;
+      box-shadow:0 5px 20px rgba(0,0,0,.03);
+      border-radius:999px;
+      min-height:52px;
+      padding:0 10px 0 18px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      color:#9298a6;
+      font-size:15px;
+    }
+    .voice{
+      width:42px;height:42px;
+      border-radius:50%;
+      background:linear-gradient(180deg,#10a63c,#008f2f);
+      display:grid;
+      place-items:center;
+      color:white;
+      font-weight:700;
+      font-size:19px;
+    }
+
+    .integration-bar{
+      position:absolute;
+      left:-70px;
+      right:-65px;
+      bottom:0;
+      background:#fff;
+      border:1px solid #efeff1;
+      border-radius:17px;
+      box-shadow:var(--shadow-soft);
+      padding:15px 24px;
+      display:grid;
+      grid-template-columns:repeat(6, 1fr);
+      gap:15px;
+      align-items:center;
+    }
+    .integration{
+      display:grid;
+      grid-template-columns:38px 1fr;
+      gap:10px;
+      align-items:center;
+      min-width:0;
+    }
+    .i-box{
+      width:38px;height:38px;
+      border-radius:10px;
+      display:grid;
+      place-items:center;
+      font-size:19px;
+      font-weight:800;
+    }
+    .plane{background:#eef8e7;color:#13a13a}
+    .cal{background:#f1ecff;color:#7b4feb}
+    .taskb{background:#fff0e2;color:#f48b17}
+    .msg{background:#e5f4fd;color:#2899d0}
+    .pay{background:#ffe9ee;color:#ed3c68}
+    .apps{background:#eef8e7;color:#159d34}
+    .i-title{font-size:12px;font-weight:750;white-space:nowrap}
+    .i-sub{font-size:9px;color:#747b87;margin-top:3px;white-space:nowrap}
+
+    /* FEATURES */
+    .feature-strip{
+      border-top:1px solid #e4e5e8;
+      padding:42px 0 54px;
+      display:grid;
+      grid-template-columns:repeat(5, 1fr);
+      gap:35px;
+    }
+    .feature{display:grid;grid-template-columns:42px 1fr;gap:16px;}
+    .f-icon{
+      color:#0aa535;
+      font-size:30px;
+      line-height:1;
+      padding-top:1px;
+    }
+    .f-title{
+      font-size:17px;
+      font-weight:750;
+      margin:0 0 14px;
+    }
+    .f-desc{
+      color:#6a707c;
+      font-size:13px;
+      line-height:1.8;
+    }
+
+    @media (max-width:1100px){
+      .nav-links{display:none}
+      .hero{grid-template-columns:1fr; padding-top:28px}
+      .hero-copy{text-align:center}
+      h1,.sub{margin-left:auto;margin-right:auto}
+      .hero-cta,.trust{justify-content:center}
+      .demo-wrap{max-width:800px;margin:0 auto;width:100%}
+      .integration-bar{left:0;right:0;grid-template-columns:repeat(3,1fr)}
+      .feature-strip{grid-template-columns:repeat(2,1fr)}
+    }
+
+    @media (max-width:720px){
+      .container{width:min(100% - 30px, 1440px)}
+      nav{height:74px}
+      .brand{font-size:26px}
+      .logo{width:48px}
+      .nav-actions .login{display:none}
+      .try{padding:11px 18px}
+      .hero{padding-top:28px;gap:42px}
+      .eyebrow{font-size:13px}
+      h1{font-size:48px;letter-spacing:-1.5px}
+      .sub{font-size:17px;line-height:1.6;margin-top:25px}
+      .hero-cta{flex-direction:column;align-items:stretch}
+      .btn-primary,.btn-secondary{justify-content:center;text-align:center}
+      .trust{margin-top:34px;gap:16px;justify-content:flex-start}
+      .chat-card{min-height:540px;padding-left:11px;padding-right:11px}
+      .integration-bar{position:relative;margin-top:15px;grid-template-columns:repeat(2,1fr);padding:14px;left:auto;right:auto}
+      .demo-wrap{padding-bottom:0}
+      .feature-strip{grid-template-columns:1fr;gap:28px}
+    }
+  
+    /* LONG-FORM SECTIONS */
+    .section{
+      padding:88px 0;
+      border-top:1px solid var(--line);
+    }
+    .section-head{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:40px;
+      margin-bottom:44px;
+    }
+    .section-kicker{
+      color:var(--green);
+      font-size:14px;
+      font-weight:800;
+      text-transform:uppercase;
+      letter-spacing:.12em;
+      margin-bottom:12px;
+    }
+    .section-title{
+      margin:0;
+      font-family:Georgia,"Times New Roman",serif;
+      font-size:clamp(38px,4vw,58px);
+      line-height:1.08;
+      letter-spacing:-1.8px;
+      font-weight:500;
+      max-width:760px;
+    }
+    .section-copy{
+      max-width:520px;
+      color:var(--muted);
+      font-size:17px;
+      line-height:1.75;
+    }
+
+    .ecosystem-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:20px;
+    }
+    .product-card{
+      min-height:250px;
+      padding:28px;
+      border:1px solid #eceef0;
+      border-radius:22px;
+      background:rgba(255,255,255,.9);
+      box-shadow:0 12px 30px rgba(0,0,0,.04);
+      position:relative;
+      overflow:hidden;
+    }
+    .product-card::after{
+      content:"";
+      position:absolute;
+      width:170px;height:170px;
+      border-radius:50%;
+      right:-70px;top:-70px;
+      background:radial-gradient(circle,rgba(76,190,77,.18),rgba(76,190,77,0));
+    }
+    .product-icon{
+      width:48px;height:48px;
+      border-radius:14px;
+      display:grid;
+      place-items:center;
+      background:var(--green-soft);
+      color:var(--green);
+      font-size:23px;
+      margin-bottom:24px;
+    }
+    .product-card h3{
+      margin:0 0 12px;
+      font-size:23px;
+      letter-spacing:-.5px;
+    }
+    .product-card p{
+      margin:0;
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.75;
+      max-width:330px;
+    }
+    .product-link{
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      margin-top:23px;
+      font-size:13px;
+      font-weight:800;
+      color:var(--green);
+    }
+
+    .mind-panel{
+      display:grid;
+      grid-template-columns:1.05fr .95fr;
+      gap:34px;
+      align-items:stretch;
+    }
+    .mind-copy{
+      padding:44px;
+      border-radius:26px;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(64,183,71,.16), transparent 30%),
+        linear-gradient(180deg,#fbfefb,#f4faf3);
+      border:1px solid #e5eee3;
+    }
+    .mind-copy h2{
+      margin:0 0 22px;
+      font-family:Georgia,"Times New Roman",serif;
+      font-size:49px;
+      font-weight:500;
+      letter-spacing:-1.5px;
+    }
+    .mind-copy p{
+      color:var(--muted);
+      line-height:1.8;
+      font-size:17px;
+      margin:0;
+    }
+    .mind-list{
+      margin-top:28px;
+      display:grid;
+      gap:14px;
+    }
+    .mind-row{
+      display:grid;
+      grid-template-columns:30px 1fr;
+      gap:10px;
+      align-items:start;
+      font-size:14px;
+      color:#3d4550;
+    }
+    .mind-row span:first-child{
+      color:var(--green);
+      font-weight:900;
+      font-size:18px;
+    }
+    .mind-visual{
+      border-radius:26px;
+      border:1px solid #eceef0;
+      background:#fff;
+      box-shadow:var(--shadow-soft);
+      padding:28px;
+      display:grid;
+      align-content:center;
+      gap:16px;
+    }
+    .brain-center{
+      width:150px;height:150px;
+      margin:0 auto 10px;
+      border-radius:50%;
+      background:
+        radial-gradient(circle at 35% 30%,#68cc61,#16a13a 60%,#07852c);
+      display:grid;
+      place-items:center;
+      color:white;
+      font-family:Georgia,"Times New Roman",serif;
+      font-size:28px;
+      box-shadow:0 18px 35px rgba(0,145,48,.18);
+    }
+    .signal-row{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:12px;
+    }
+    .signal{
+      border:1px solid #edf0ed;
+      border-radius:15px;
+      padding:15px;
+      text-align:center;
+      font-size:12px;
+      color:#66706e;
+      background:#fbfdfb;
+    }
+    .signal b{
+      display:block;
+      color:#161a1d;
+      margin-bottom:5px;
+      font-size:13px;
+    }
+
+    .how-grid{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:20px;
+    }
+    .step{
+      border-top:3px solid #ccebc8;
+      padding:24px 4px 0;
+    }
+    .step-no{
+      font-family:Georgia,"Times New Roman",serif;
+      font-size:38px;
+      color:var(--green);
+      margin-bottom:18px;
+    }
+    .step h3{
+      margin:0 0 10px;
+      font-size:20px;
+    }
+    .step p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.7;
+      font-size:14px;
+    }
+
+    .channels{
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:28px;
+    }
+    .channel-card,.usecase-card{
+      border:1px solid #eceef0;
+      border-radius:22px;
+      background:#fff;
+      box-shadow:0 10px 26px rgba(0,0,0,.035);
+    }
+    .channel-card{padding:34px}
+    .channel-card h3{
+      font-size:28px;
+      margin:0 0 14px;
+    }
+    .channel-card p{
+      margin:0 0 28px;
+      color:var(--muted);
+      line-height:1.75;
+    }
+    .channel-pills{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+    .pill{
+      padding:10px 13px;
+      border-radius:999px;
+      background:#f5f8f5;
+      border:1px solid #edf1ed;
+      font-size:13px;
+      font-weight:700;
+    }
+    .usecase-stack{
+      display:grid;
+      gap:14px;
+    }
+    .usecase-card{
+      padding:22px 24px;
+      display:grid;
+      grid-template-columns:46px 1fr;
+      gap:16px;
+      align-items:center;
+    }
+    .usecase-card .product-icon{margin:0;width:46px;height:46px}
+    .usecase-card h4{margin:0 0 5px;font-size:17px}
+    .usecase-card p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+
+    .promise{
+      background:
+        radial-gradient(circle at 90% 5%,rgba(87,196,79,.18),transparent 25%),
+        linear-gradient(180deg,#0c1410,#101a13);
+      color:#fff;
+      border-radius:28px;
+      padding:52px;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:50px;
+      align-items:center;
+    }
+    .promise h2{
+      margin:0;
+      font-family:Georgia,"Times New Roman",serif;
+      font-size:52px;
+      line-height:1.1;
+      font-weight:500;
+      letter-spacing:-1.6px;
+    }
+    .promise p{
+      color:#c7d0ca;
+      line-height:1.8;
+      font-size:16px;
+      margin:0 0 22px;
+    }
+    .promise-grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:12px;
+    }
+    .promise-item{
+      border:1px solid rgba(255,255,255,.09);
+      background:rgba(255,255,255,.035);
+      border-radius:15px;
+      padding:15px;
+      font-size:13px;
+      color:#dbe2dd;
+    }
+
+    .big-cta{
+      padding:90px 0 100px;
+      text-align:center;
+    }
+    .big-cta h2{
+      margin:0 auto;
+      max-width:900px;
+      font-family:Georgia,"Times New Roman",serif;
+      font-size:clamp(44px,5vw,70px);
+      line-height:1.08;
+      font-weight:500;
+      letter-spacing:-2px;
+    }
+    .big-cta p{
+      max-width:650px;
+      margin:24px auto 30px;
+      color:var(--muted);
+      font-size:18px;
+      line-height:1.7;
+    }
+    .footer{
+      border-top:1px solid var(--line);
+      padding:38px 0 50px;
+      display:grid;
+      grid-template-columns:1.3fr repeat(4,1fr);
+      gap:32px;
+      font-size:13px;
+    }
+    .footer h4{margin:0 0 13px;font-size:13px}
+    .footer a{display:block;color:#69707b;margin:9px 0}
+    .footer-brand p{color:#737b86;line-height:1.7;max-width:280px}
+    .copyright{
+      grid-column:1/-1;
+      border-top:1px solid #eff0f1;
+      padding-top:24px;
+      color:#8a9099;
+    }
+
+    @media(max-width:1000px){
+      .ecosystem-grid{grid-template-columns:repeat(2,1fr)}
+      .mind-panel,.channels,.promise{grid-template-columns:1fr}
+      .how-grid{grid-template-columns:repeat(2,1fr)}
+      .footer{grid-template-columns:repeat(2,1fr)}
+    }
+    @media(max-width:650px){
+      .section{padding:64px 0}
+      .section-head{display:block}
+      .section-copy{margin-top:20px}
+      .ecosystem-grid,.how-grid{grid-template-columns:1fr}
+      .mind-copy,.promise{padding:30px 24px}
+      .mind-copy h2,.promise h2{font-size:40px}
+      .signal-row{grid-template-columns:1fr}
+      .promise-grid{grid-template-columns:1fr}
+      .footer{grid-template-columns:1fr 1fr}
+      .footer-brand,.copyright{grid-column:1/-1}
+    }
+
+  </style>
+</head>
+<body>
+<div class="page">
+  <div class="container">
+    <nav>
+      <a href="#" class="brand" aria-label="Nevo home">
+        <svg class="logo" viewBox="0 0 90 60" role="img" aria-label="Nevo">
+          <defs>
+            <linearGradient id="g1" x1="0" x2="1">
+              <stop offset="0" stop-color="#7fd063"/>
+              <stop offset=".5" stop-color="#2fb044"/>
+              <stop offset="1" stop-color="#0a9b38"/>
+            </linearGradient>
+          </defs>
+          <path d="M20 45C8 45 3 31 9 18 16 4 30 5 40 19l12 18c6 9 15 9 20 0 6-11 0-25-10-25-8 0-12 5-17 13l-8 12C30 48 25 45 20 45Z"
+                fill="none" stroke="url(#g1)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>nevo</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#product" class="drop">Product</a>
+        <a href="#solutions" class="drop">Solutions</a>
+        <a href="#developers">Developers</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#about">About</a>
+        <a href="#blog">Blog</a>
+      </div>
+
+      <div class="nav-actions">
+        <a href="#" class="login">Log in</a>
+        <a href="#" class="try">Try Nevo</a>
+      </div>
+    </nav>
+
+    <main class="hero" id="product">
+      <section class="hero-copy">
+        <div class="eyebrow">The World's First Social Intelligence Platform</div>
+        <h1>Where human<br>conversation meets<br><span class="accent">real-world action.</span></h1>
+
+        <p class="sub">
+          Nevo understands you, the way you speak, the way you think,<br>
+          and gets things done across the services and people you rely on.
+        </p>
+
+        <div class="hero-cta">
+          <a class="btn-primary" href="#">Try Nevo for Free <span>→</span></a>
+          <a class="btn-secondary" href="#"><span class="play"></span> Watch demo</a>
+        </div>
+
+        <div class="trust">
+          <div class="trust-item"><span class="trust-icon">♙</span><span>Private by design</span></div>
+          <div class="trust-item"><span class="trust-icon">ϟ</span><span>Works in real time</span></div>
+          <div class="trust-item"><span class="trust-icon">◎</span><span>Built for everyone</span></div>
+          <div class="trust-item"><span class="trust-icon">♢</span><span>You're in control</span></div>
+        </div>
+      </section>
+
+      <section class="demo-wrap" aria-label="Nevo assistant preview">
+        <div class="chat-card">
+          <div class="chat-head">
+            <div class="chat-head-left">
+              <svg class="mini-logo" viewBox="0 0 90 60" aria-hidden="true">
+                <path d="M20 45C8 45 3 31 9 18 16 4 30 5 40 19l12 18c6 9 15 9 20 0 6-11 0-25-10-25-8 0-12 5-17 13l-8 12C30 48 25 45 20 45Z"
+                      fill="none" stroke="#35af46" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <div>
+                <div class="who">Nevo</div>
+                <div class="online">Online</div>
+              </div>
+            </div>
+            <div class="chat-tools">⌕ ···</div>
+          </div>
+
+          <div class="messages">
+            <div class="bubble user-msg">
+              I need to book a flight to Seattle next week,<br>
+              find a hotel, and remind me about my meeting.
+              <div class="stamp">10:30 AM ✓✓</div>
+            </div>
+
+            <div class="bubble ai-msg">I've got you. Here's what I can do for you.</div>
+
+            <div class="tasks">
+              <div class="task"><span class="task-ico">✤</span><span>Search flights to Seattle</span><span class="check">✓</span></div>
+              <div class="task"><span class="task-ico">▣</span><span>Find hotels near downtown Seattle</span><span class="check">✓</span></div>
+              <div class="task"><span class="task-ico">▣</span><span>Check your calendar for meetings</span><span class="check">✓</span></div>
+              <div class="task"><span class="task-ico">▣</span><span>Set reminders</span><span class="check">✓</span></div>
+            </div>
+
+            <div class="final-msg">
+              <div class="avatar">
+                <svg viewBox="0 0 90 60" aria-hidden="true">
+                  <path d="M20 45C8 45 3 31 9 18 16 4 30 5 40 19l12 18c6 9 15 9 20 0 6-11 0-25-10-25-8 0-12 5-17 13l-8 12C30 48 25 45 20 45Z"
+                        fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div class="final-bubble">
+                All set! Your trip is booked and your reminders<br>are ready.
+                <div class="final-time">10:31 AM</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="composer">
+            <span>Ask Nevo anything...</span>
+            <span class="voice">≋</span>
+          </div>
+        </div>
+
+        <div class="integration-bar" id="solutions">
+          <div class="integration">
+            <div class="i-box plane">✈</div>
+            <div><div class="i-title">Travel</div><div class="i-sub">Book & manage</div></div>
+          </div>
+          <div class="integration">
+            <div class="i-box cal">▣</div>
+            <div><div class="i-title">Calendar</div><div class="i-sub">Schedule & remind</div></div>
+          </div>
+          <div class="integration">
+            <div class="i-box taskb">✓</div>
+            <div><div class="i-title">Tasks</div><div class="i-sub">Plan & organize</div></div>
+          </div>
+          <div class="integration">
+            <div class="i-box msg">▤</div>
+            <div><div class="i-title">Messages</div><div class="i-sub">Read & respond</div></div>
+          </div>
+          <div class="integration">
+            <div class="i-box pay">▣</div>
+            <div><div class="i-title">Payments</div><div class="i-sub">Send & receive</div></div>
+          </div>
+          <div class="integration">
+            <div class="i-box apps">⌘</div>
+            <div><div class="i-title">100+</div><div class="i-sub">Integrations</div></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <section class="feature-strip">
+      <div class="feature">
+        <div class="f-icon">♟</div>
+        <div>
+          <h3 class="f-title">Understands You</h3>
+          <div class="f-desc">Natural conversations, in your language, with your context.</div>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="f-icon">✥</div>
+        <div>
+          <h3 class="f-title">Thinks With You</h3>
+          <div class="f-desc">Nevo reasons, remembers, and anticipates what you need.</div>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="f-icon">✤</div>
+        <div>
+          <h3 class="f-title">Acts For You</h3>
+          <div class="f-desc">It connects to the right services and gets things done.</div>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="f-icon">▣</div>
+        <div>
+          <h3 class="f-title">Protects You</h3>
+          <div class="f-desc">Your data stays private and you stay in control.</div>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="f-icon">✦</div>
+        <div>
+          <h3 class="f-title">Looks Ahead</h3>
+          <div class="f-desc">Nevo learns and evolves to serve you better every day.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="ecosystem">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">One intelligence. Many ways to use it.</div>
+          <h2 class="section-title">Nevo becomes the assistant behind your life, work, business, and home.</h2>
+        </div>
+        <div class="section-copy">
+          Nevo is not a single-purpose chatbot. It is a connected intelligence layer that can understand the conversation, remember the context, call the right tools, and complete real tasks across different parts of your world.
+        </div>
+      </div>
+
+      <div class="ecosystem-grid">
+        <article class="product-card">
+          <div class="product-icon">✦</div>
+          <h3>Nevo Mind</h3>
+          <p>The intelligence at the center of Nevo — reasoning, memory, context, orchestration, and the ability to decide what should happen next.</p>
+          <a class="product-link" href="#">Explore Nevo Mind →</a>
+        </article>
+
+        <article class="product-card">
+          <div class="product-icon">☎</div>
+          <h3>Nevo Desk</h3>
+          <p>Your AI receptionist and business relationship manager. Answer calls, handle SMS and WhatsApp, book appointments, route callers, follow up, collect deposits, and keep the business moving.</p>
+          <a class="product-link" href="#">Meet Nevo Desk →</a>
+        </article>
+
+        <article class="product-card">
+          <div class="product-icon">◈</div>
+          <h3>Nevo Merchant</h3>
+          <p>Turn conversations into commerce. Help customers discover products, ask questions, place orders, pay, and arrange delivery through the channels they already use.</p>
+          <a class="product-link" href="#">Sell with Nevo →</a>
+        </article>
+
+        <article class="product-card">
+          <div class="product-icon">⌂</div>
+          <h3>Nevo Realty</h3>
+          <p>AI-first property management for owners and managers — listings, showings, renter communication, screening, maintenance coordination, rent workflows, and smart access.</p>
+          <a class="product-link" href="#">Discover Nevo Realty →</a>
+        </article>
+
+        <article class="product-card">
+          <div class="product-icon">♡</div>
+          <h3>Nevo Family</h3>
+          <p>A caring layer for households and the people who support them — reminders, check-ins, coordination, communication, and connected-home experiences designed around everyday life.</p>
+          <a class="product-link" href="#">Explore Nevo Family →</a>
+        </article>
+
+        <article class="product-card">
+          <div class="product-icon">▦</div>
+          <h3>Nevo Pass & Events</h3>
+          <p>Membership, access, subscriptions, communities, registrations, and events — all with Nevo helping people join, pay, remember, attend, and stay engaged.</p>
+          <a class="product-link" href="#">See more Nevo products →</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="mind-panel">
+        <div class="mind-copy">
+          <div class="section-kicker">Powered by Nevo Mind</div>
+          <h2>It does more than answer. It thinks about what needs to happen.</h2>
+          <p>
+            A request can start as a normal conversation and turn into a sequence of actions. Nevo can interpret intent, gather context, use the right service, wait for a result, recover when something fails, and return with an answer that moves the task forward.
+          </p>
+
+          <div class="mind-list">
+            <div class="mind-row"><span>✓</span><div><b>Understands intent.</b> It follows natural speech instead of forcing people through rigid menus.</div></div>
+            <div class="mind-row"><span>✓</span><div><b>Uses context.</b> Nevo can take account of the customer, business, conversation, schedule, and task history.</div></div>
+            <div class="mind-row"><span>✓</span><div><b>Chooses tools.</b> Calendar, communications, payments, travel, business systems, and other integrations can become actions.</div></div>
+            <div class="mind-row"><span>✓</span><div><b>Handles multi-step work.</b> One request can become several coordinated actions instead of a single response.</div></div>
+            <div class="mind-row"><span>✓</span><div><b>Keeps the conversation human.</b> Nevo can acknowledge quickly, keep someone informed, and continue working in the background of the conversation.</div></div>
+          </div>
+        </div>
+
+        <div class="mind-visual">
+          <div class="brain-center">Nevo<br>Mind</div>
+          <div class="signal-row">
+            <div class="signal"><b>Listen</b>Voice, text, messages</div>
+            <div class="signal"><b>Reason</b>Intent, memory, context</div>
+            <div class="signal"><b>Act</b>Tools, apps, services</div>
+          </div>
+          <div class="signal-row">
+            <div class="signal"><b>Learn</b>Preferences & patterns</div>
+            <div class="signal"><b>Coordinate</b>People & workflows</div>
+            <div class="signal"><b>Follow through</b>Results & reminders</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">How Nevo works</div>
+          <h2 class="section-title">Speak naturally. Nevo figures out the rest.</h2>
+        </div>
+        <div class="section-copy">
+          The experience is designed to feel simple on the surface even when the work behind it is complex.
+        </div>
+      </div>
+
+      <div class="how-grid">
+        <div class="step">
+          <div class="step-no">01</div>
+          <h3>Ask normally</h3>
+          <p>Call, speak, type, or message Nevo the same way you would talk to a capable person.</p>
+        </div>
+        <div class="step">
+          <div class="step-no">02</div>
+          <h3>Nevo understands</h3>
+          <p>It identifies the goal, who is involved, what information matters, and what may need clarification.</p>
+        </div>
+        <div class="step">
+          <div class="step-no">03</div>
+          <h3>Nevo takes action</h3>
+          <p>It calls the right tools and services, coordinates the steps, and keeps the conversation moving.</p>
+        </div>
+        <div class="step">
+          <div class="step-no">04</div>
+          <h3>Nevo follows through</h3>
+          <p>It confirms the outcome, sets reminders, handles next steps, and remembers the context for later.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Everywhere conversations happen</div>
+          <h2 class="section-title">One Nevo experience across voice, messaging, devices, and business systems.</h2>
+        </div>
+      </div>
+
+      <div class="channels">
+        <div class="channel-card">
+          <h3>Meet people where they already are.</h3>
+          <p>
+            Nevo is being built around the reality that people do not want another complicated dashboard for every task. The intelligence should meet them through familiar channels, then connect the conversation to the systems that actually get the work done.
+          </p>
+          <div class="channel-pills">
+            <span class="pill">Voice</span>
+            <span class="pill">Phone</span>
+            <span class="pill">SMS</span>
+            <span class="pill">WhatsApp</span>
+            <span class="pill">Instagram</span>
+            <span class="pill">Web</span>
+            <span class="pill">Mobile app</span>
+            <span class="pill">Calendar</span>
+            <span class="pill">Payments</span>
+            <span class="pill">Business systems</span>
+            <span class="pill">Smart devices</span>
+          </div>
+        </div>
+
+        <div class="usecase-stack">
+          <div class="usecase-card">
+            <div class="product-icon">☎</div>
+            <div><h4>A customer calls a business</h4><p>Nevo answers, qualifies the request, books or routes it, and follows up by text.</p></div>
+          </div>
+          <div class="usecase-card">
+            <div class="product-icon">▣</div>
+            <div><h4>A shopper sends a DM</h4><p>Nevo helps them choose, takes the order, sends payment instructions, and coordinates delivery.</p></div>
+          </div>
+          <div class="usecase-card">
+            <div class="product-icon">⌂</div>
+            <div><h4>A renter needs help</h4><p>Nevo understands the issue, creates the task, coordinates access, and keeps the owner informed.</p></div>
+          </div>
+          <div class="usecase-card">
+            <div class="product-icon">✈</div>
+            <div><h4>You need something done</h4><p>Travel, reminders, scheduling, coordination, messages, and everyday tasks can begin with one conversation.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="promise">
+        <div>
+          <div class="section-kicker" style="color:#68d06b">Designed around trust</div>
+          <h2>Helpful enough to act. Careful enough to ask.</h2>
+        </div>
+        <div>
+          <p>
+            The more capable an assistant becomes, the more important control becomes. Nevo is designed so users stay informed, sensitive actions can require confirmation, and the system can distinguish between helping automatically and asking before it commits.
+          </p>
+          <div class="promise-grid">
+            <div class="promise-item">User-controlled permissions</div>
+            <div class="promise-item">Confirmation for sensitive actions</div>
+            <div class="promise-item">Private-by-design architecture</div>
+            <div class="promise-item">Clear action history</div>
+            <div class="promise-item">Business-specific policies</div>
+            <div class="promise-item">Human handoff when needed</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="big-cta">
+      <div class="section-kicker">A different kind of AI</div>
+      <h2>Nevo is where conversation becomes action.</h2>
+      <p>
+        One intelligence that can understand you, work across the services around you, and grow into a trusted assistant for everyday life and business.
+      </p>
+      <div class="hero-cta" style="justify-content:center">
+        <a class="btn-primary" href="#">Try Nevo for Free <span>→</span></a>
+        <a class="btn-secondary" href="#"><span class="play"></span> See Nevo in action</a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-brand">
+        <a href="#" class="brand" style="font-size:28px">
+          <svg class="logo" viewBox="0 0 90 60" aria-hidden="true">
+            <path d="M20 45C8 45 3 31 9 18 16 4 30 5 40 19l12 18c6 9 15 9 20 0 6-11 0-25-10-25-8 0-12 5-17 13l-8 12C30 48 25 45 20 45Z"
+                  fill="none" stroke="#35af46" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>nevo</span>
+        </a>
+        <p>Human conversation connected to real-world action.</p>
+      </div>
+
+      <div>
+        <h4>Product</h4>
+        <a href="#">Nevo Mind</a>
+        <a href="#">Nevo Desk</a>
+        <a href="#">Nevo Merchant</a>
+        <a href="#">Nevo Realty</a>
+      </div>
+      <div>
+        <h4>Solutions</h4>
+        <a href="#">Business</a>
+        <a href="#">Home & Family</a>
+        <a href="#">Commerce</a>
+        <a href="#">Events & Membership</a>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="#">About</a>
+        <a href="#">Developers</a>
+        <a href="#">Blog</a>
+        <a href="#">Contact</a>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Security</a>
+      </div>
+
+      <div class="copyright">© 2026 Nevo. All rights reserved.</div>
+    </footer>
+
+  </div>
+</div>
+</body>
+</html>
