@@ -21,3 +21,6 @@
 @keyframes ring-pulse{0%,100%{transform:scale(.94);opacity:.35}50%{transform:scale(1.04);opacity:.9}}
 @keyframes particle-twinkle{0%,100%{transform:scale(.55);opacity:.28}50%{transform:scale(1.35);opacity:1}}
 @media(prefers-reduced-motion:reduce){.brain-orbit::before,.brain-orbit .brain,.orbit-ring,.orbit-particle{animation:none}}
+.chat-status{margin:0 8px;color:#69717c;font-size:13px}
+.chat-status.error{color:#b42318}
+.composer button:disabled,.composer input:disabled{opacity:.6;cursor:default}

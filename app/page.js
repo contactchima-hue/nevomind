@@ -47,8 +47,36 @@ function Header() {
 
 function ChatDemo() {
   const [message, setMessage] = useState("");
-  const [sent, setSent] = useState(false);
-  const submit = (e) => { e.preventDefault(); if (message.trim()) { setSent(true); setMessage(""); } };
+  const [turns, setTurns] = useState([]);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const submit = async (e) => {
+    e.preventDefault();
+    const text = message.trim();
+    if (!text || busy) return;
+    const id = crypto.randomUUID();
+    setBusy(true);
+    setError("");
+    setMessage("");
+    setTurns((prev) => [...prev, { id, role: "user", text }]);
+    try {
+      const response = await fetch("/api/nevo", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: text }),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || typeof data.reply !== "string") {
+        setError(typeof data.error === "string" ? data.error : "Nevo could not answer just now.");
+        return;
+      }
+      setTurns((prev) => [...prev, { id: `${id}-reply`, role: "assistant", text: data.reply }]);
+    } catch {
+      setError("Nevo could not answer just now.");
+    } finally {
+      setBusy(false);
+    }
+  };
   return <section className="demo-wrap" aria-label="Nevo assistant preview">
     <div className="chat-card">
       <div className="chat-head"><div className="chat-identity"><Logo/><div><b>Nevo</b><span>Online</span></div></div><div className="chat-tools">⌕ ···</div></div>
@@ -57,9 +85,11 @@ function ChatDemo() {
         <div className="bubble ai-msg">I&apos;ve got you. Here&apos;s what I can do for you.</div>
         <div className="tasks">{[[AirplaneTilt,"Search flights to Seattle"],[House,"Find hotels near downtown Seattle"],[CalendarDots,"Check your calendar for meetings"],[Clock,"Set reminders"]].map(([Icon,label]) => <div className="task" key={label}><Icon/><span>{label}</span><Check/></div>)}</div>
         <div className="final-msg"><span className="avatar"><Logo inverse/></span><div className="final-bubble">All set! Your trip is booked and your reminders are ready.<small>10:31 AM</small></div></div>
-        {sent && <div className="bubble ai-msg demo-response">Thanks — this preview is ready for Nevo to connect.</div>}
+        {turns.map((turn) => <div className={`bubble demo-response ${turn.role === "user" ? "user-msg" : "ai-msg"}`} key={turn.id}>{turn.text}</div>)}
+        {busy && <p className="chat-status">Nevo is thinking…</p>}
+        {error && <p className="chat-status error" role="alert">{error}</p>}
       </div>
-      <form className="composer" onSubmit={submit}><input aria-label="Message Nevo" value={message} onChange={e => {setMessage(e.target.value);setSent(false)}} placeholder="Ask Nevo anything..."/><button aria-label="Send message"><Microphone/></button></form>
+      <form className="composer" onSubmit={submit}><input aria-label="Message Nevo" maxLength={500} value={message} onChange={e => {setMessage(e.target.value); setError("")}} placeholder="Ask Nevo anything..." disabled={busy}/><button aria-label="Send message" disabled={busy || !message.trim()}><Microphone/></button></form>
     </div>
     <div className="integration-bar">{[[AirplaneTilt,"Travel","Book & manage"],[CalendarDots,"Calendar","Schedule & remind"],[CheckCircle,"Tasks","Plan & organize"],[EnvelopeSimple,"Messages","Read & respond"],[CreditCard,"Payments","Send & receive"],[DeviceMobile,"100+","Integrations"]].map(([Icon,title,sub],i)=><div className={`integration i${i}`} key={title}><span><Icon/></span><div><b>{title}</b><small>{sub}</small></div></div>)}</div>
   </section>;
